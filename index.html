@@ -1,0 +1,499 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1">&lt;title&gt;Neda &amp; Julien&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg: #0f0a12;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card: #1a1220;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--pink: #ff4d8d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--pink-dark: #c2185b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold: #ffd700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text: #f8e9f0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted: #b89bb0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Segoe UI', system-ui, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.screen { display: none; min-height: 100vh; padding: 20px 16px 40px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.screen.active { display: block; animation: fadeIn 0.4s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== ACCUEIL ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#home {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex; flex-direction: column; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center; background: radial-gradient(ellipse at top, #2a1528 0%, #0f0a12 70%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.logo {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 2.8rem; font-weight: 800; letter-spacing: -1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #ff4d8d, #ffd700);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-background-clip: text; -webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tagline { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.couple-img {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%; max-width: 340px; border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 20px 50px rgba(255,77,141,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 32px; border: 2px solid rgba(255,77,141,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, var(--pink), var(--pink-dark));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: white; border: none; padding: 16px 48px; border-radius: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1.15rem; font-weight: 700; cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 8px 25px rgba(255,77,141,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: transform 0.2s, box-shadow 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn:active { transform: scale(0.96); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-secondary {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: transparent; border: 2px solid var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--pink); margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== ROLE ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.role-cards { display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.role-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card); border-radius: 20px; padding: 24px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 150px; text-align: center; border: 2px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer; transition: all 0.25s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.role-card:hover, .role-card.selected { border-color: var(--pink); transform: translateY(-4px); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.role-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== QUESTIONS ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.question-box {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card); border-radius: 20px; padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 20px; border: 1px solid rgba(255,77,141,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.question-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; color: var(--pink); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.option {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #251a2e; padding: 14px 16px; border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px; display: flex; align-items: center; gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer; border: 2px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.option.selected { border-color: var(--pink); background: #2e1f38; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.option input { accent-color: var(--pink); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== CARTES ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-deck {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px; margin: 24px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>aspect-ratio: 2/3; background: linear-gradient(145deg, #2a1a30, #1a1020);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px; display: flex; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1.8rem; border: 2px solid rgba(255,77,141,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer; transition: transform 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative; overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card:active { transform: scale(0.94); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card.drawn { opacity: 0.35; pointer-events: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-back::after {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: "♥"; color: var(--pink); font-size: 2.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== DEFI ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card); border-radius: 24px; padding: 28px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(255,77,141,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 15px 40px rgba(0,0,0,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-num {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block; background: var(--pink); color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.8rem; font-weight: 700; padding: 4px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 20px; margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-desc { color: var(--muted); line-height: 1.55; font-size: 1.05rem; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-img {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%; border-radius: 16px; margin: 18px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-height: 280px; object-fit: cover;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== SECRET ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#secret-panel { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.vault {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #120c18; border: 2px solid var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px; padding: 20px; margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== UTIL ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.progress { height: 4px; background: #2a1a30; border-radius: 4px; margin-bottom: 20px; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.progress-bar { height: 100%; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width 0.4s; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type="text"], input[type="password"] {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%; padding: 14px; border-radius: 12px; border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #251a2e; color: white; font-size: 1rem; margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 30px; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== ACCUEIL ========== --&gt;</p>
+<p class="p1">&lt;div id="home" class="screen active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="logo"&gt;Neda &amp; Julien&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tagline"&gt;Le jeu de couple le plus intime&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Remplace cette image par ta meilleure image du couple (hot mais safe) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;img src="https://picsum.photos/id/64/600/700" class="couple-img" alt="Neda &amp; Julien"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>onerror="this.src='https://placehold.co/600x700/1a1220/ff4d8d?text=Neda+%26+Julien'"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="goTo('role')"&gt;START&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn btn-secondary" onclick="showSecretLogin()" style="font-size:0.85rem;padding:10px 24px;"&gt;Zone privée&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== CHOIX DE RÔLE ========== --&gt;</p>
+<p class="p1">&lt;div id="role" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Qui es-tu ?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="role-cards"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="role-card" onclick="selectRole('neda')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://placehold.co/180x180/2a1528/ff4d8d?text=Neda" alt="Neda"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-weight:700"&gt;Neda&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-size:0.8rem;color:var(--muted)"&gt;Elle tire les cartes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="role-card" onclick="selectRole('julien')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://placehold.co/180x180/1a2030/4d9fff?text=Julien" alt="Julien"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-weight:700"&gt;Julien&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-size:0.8rem;color:var(--muted)"&gt;Il reçoit les défis&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== SETUP NOMS ========== --&gt;</p>
+<p class="p1">&lt;div id="setup" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;&lt;h2&gt;Personnalisation&lt;/h2&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="question-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="question-title"&gt;Prénoms&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="nameElle" value="Neda" placeholder="Elle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="nameLui" value="Julien" placeholder="Lui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="question-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="question-title"&gt;Surnom de son sexe (pour elle)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="nickLui" placeholder="ex: mon roi, mon jouet..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="question-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="question-title"&gt;Surnom de son sexe (pour lui)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="nickElle" placeholder="ex: ma chatte, mon trésor..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="startQuestions()" style="width:100%"&gt;Continuer&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== QUESTIONS ========== --&gt;</p>
+<p class="p1">&lt;div id="questions" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="progress"&gt;&lt;div class="progress-bar" id="qProgress" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="questionContent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn" id="nextQBtn" onclick="nextQuestion()" style="width:100%;margin-top:20px"&gt;Suivant&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== TIRAGE ========== --&gt;</p>
+<p class="p1">&lt;div id="draw" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 id="drawTitle"&gt;Tire une carte&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span id="drawCount" style="color:var(--muted)"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p style="color:var(--muted);margin-bottom:16px" id="drawHint"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card-deck" id="deck"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== AFFICHAGE DÉFI ========== --&gt;</p>
+<p class="p1">&lt;div id="challenge" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-num" id="chNum"&gt;Défi 1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-title" id="chTitle"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;img id="chImg" class="challenge-img" src="" alt="" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-desc" id="chDesc"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn" onclick="nextChallenge()" style="width:100%;margin-top:24px"&gt;Défi suivant&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn btn-secondary" onclick="goTo('draw')" style="width:100%"&gt;Retour aux cartes&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== ZONE SECRÈTE ========== --&gt;</p>
+<p class="p1">&lt;div id="secret" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;&lt;h2&gt;Zone propriétaire&lt;/h2&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="secretLogin"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="password" id="vaultPass" placeholder="Mot de passe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn" onclick="checkVault()" style="width:100%"&gt;Entrer&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="secretPanel" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="vault"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 style="color:var(--gold);margin-bottom:12px"&gt;Réponses brutes de Neda&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;pre id="rawAnswers" style="white-space:pre-wrap;font-size:0.9rem;color:var(--muted)"&gt;&lt;/pre&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-secondary" onclick="goTo('home')" style="width:100%;margin-top:20px"&gt;Retour&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ===================== DATA =====================</p>
+<p class="p1">const questions = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "pref_touch",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Ce que tu aimes qu’on te touche",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: true,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: ["Seins", "Sexe", "Entre-fesses", "Cuisses", "Ventre", "Fesses"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "pref_kiss",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Ce que tu aimes qu’on t’embrasse / lèche",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: true,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: ["Seins", "Sexe", "Entre-fesses", "Cou / nuque", "Ventre", "Cuisses intérieures"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "pref_penetrate",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Ce que tu aimes pour la pénétration",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: true,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: ["Sexe", "Entre-fesses", "Seins (entre les seins)", "Bouche", "Main", "Pieds"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "pref_do",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Ce que tu aimes faire à l’autre",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: true,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: ["Toucher les seins", "Toucher le sexe", "Toucher entre-fesses", "Lécher / embrasser les seins", "Lécher / embrasser le sexe", "Lécher / embrasser entre-fesses"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "openness",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Tu aimes que ce soit…",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: false,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Banal et classique",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Original mais classique",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Osé tout en restant dans le déjà fait",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Ouvert à tout"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "toys",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Aimerais-tu tester des jouets osés ?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multi: false,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: ["Oui, avec plaisir", "Peut-être, selon le moment", "Non merci"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "free_neda",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Neda : décris un défi que tu aimerais vraiment faire (sois précise)",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>free: true</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "free_julien",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Julien : décris un défi que tu aimerais vraiment faire",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>free: true</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const challenges = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 1, title: "Premier shot", desc: "Chacun boit un shot. L’alcool commence à circuler… la soirée est lancée." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 2, title: "Douche à deux", desc: "Sous la douche. Vous vous savonnez mutuellement. Neda choisit les vêtements (sous-vêtements + une pièce par-dessus). Sois originale." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 3, title: "Shot de recharge", desc: "Encore un shot chacun. La chaleur monte." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 4, title: "Orteils de miel", desc: "Neda trempe ses orteils dans du miel (ou sirop). Julien les lèche longuement." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 5, title: "Photo soft à genoux", desc: "Neda se met à genoux de dos, en sous-vêtements. Julien prend une photo." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 6, title: "Main dans le caleçon", desc: "Neda glisse sa main dans le caleçon de Julien et serre ses testicules de plus en plus fort, jusqu’à la limite de la douleur." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 7, title: "Nombril &amp; paille", desc: "Julien verse de l’alcool dans le nombril de Neda et boit (éventuellement avec une paille)." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 8, title: "Équilibre &amp; strip", desc: "Neda se met en équilibre sur un pied, boit un shot, puis retire un vêtement sensuellement." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 9, title: "Photo de Julien", desc: "Neda retire les vêtements de Julien et lui ordonne la pose qu’elle veut pour une photo (habillé ou non)." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 10, title: "À quatre pattes", desc: "Neda se place à quatre pattes, bien cambrée, fesses en l’air, en sous-vêtements. Elle regarde Julien pendant qu’il prend la photo. Elle peut écarter sa culotte pour une seconde photo si elle le souhaite." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 11, title: "Julien soumis", desc: "Julien se met à quatre pattes. Neda lui bande les yeux et fait ce qu’elle veut de lui pendant 3 minutes." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 12, title: "Twerk sur le visage", desc: "Neda enjambe Julien, fesses face à son visage, et twerke pendant 30 secondes." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 13, title: "Glaçon sur les tétons", desc: "Julien boit un shot, prend un glaçon dans sa bouche et lèche les tétons de Neda pendant 1 minute." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 14, title: "Glaçon &amp; succion", desc: "Neda boit un shot, met des glaçons dans sa bouche et suce le sexe de Julien pendant qu’il boit un long drink." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 15, title: "Doigt guidé", desc: "Neda choisit un doigt de Julien, le suce, l’amène où elle veut et guide le rythme, puis revient le ré-humidifier dans sa bouche." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 16, title: "Elle s’assoit", desc: "Neda s’assoit et boit un long drink. Elle guide la langue de Julien en lui amenant ce qu’elle désire." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 17, title: "Jusqu’à mouiller", desc: "Neda se caresse jusqu’à être bien humide pendant que Julien est derrière elle et lui caresse les seins. Il ne la lèche que lorsqu’elle donne le signal. Elle lui fait goûter son désir." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 18, title: "Shot de mi-chemin", desc: "Un shot chacun." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 19, title: "Défi libre de Neda", desc: "Neda propose le défi qu’elle a écrit plus tôt (ou un nouveau)." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 20, title: "Défi libre de Julien", desc: "Julien propose le défi qu’il a écrit plus tôt (ou un nouveau)." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 21, title: "Dernier shot", desc: "Un shot chacun. Dernière ligne droite." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ num: 22, title: "Le final", desc: "Julien pénètre Neda. Avant de jouir, il lui donne le signal pour qu’elle récolte son désir en bouche." }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// ===================== STATE =====================</p>
+<p class="p1">let role = null;</p>
+<p class="p1">let currentQ = 0;</p>
+<p class="p1">let answers = {};</p>
+<p class="p1">let currentChallenge = 0;</p>
+<p class="p1">let drawn = [];</p>
+<p class="p2"><br></p>
+<p class="p1">// ===================== NAV =====================</p>
+<p class="p1">function goTo(id) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.screen').forEach(s =&gt; s.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(id).classList.add('active');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function selectRole(r) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>role = r;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>goTo('setup');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function startQuestions() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentQ = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>goTo('questions');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const q = questions[currentQ];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prog = ((currentQ) / questions.length) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('qProgress').style.width = prog + '%';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = `&lt;div class="question-box"&gt;&lt;div class="question-title"&gt;${q.title}&lt;/div&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.free) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;textarea id="freeText" rows="4" style="width:100%;padding:12px;border-radius:12px;background:#251a2e;color:white;border:none;font-size:1rem" placeholder="Écris ici..."&gt;&lt;/textarea&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q.options.forEach((opt, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html += `&lt;div class="option" onclick="toggleOpt(this, '${q.id}', '${opt}', ${q.multi})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="${q.multi ? 'checkbox' : 'radio'}" name="${q.id}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;${opt}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += `&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('questionContent').innerHTML = html;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Image illustration selon le rôle et la question</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// (placeholder – remplace par tes vraies images)</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function toggleOpt(el, qid, value, multi) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!multi) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll(`[name="${qid}"]`).forEach(i =&gt; i.closest('.option').classList.remove('selected'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.querySelector('input').checked = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>answers[qid] = value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.classList.toggle('selected');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const checked = el.classList.contains('selected');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.querySelector('input').checked = checked;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!answers[qid]) answers[qid] = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (checked) answers[qid].push(value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else answers[qid] = answers[qid].filter(v =&gt; v !== value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function nextQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const q = questions[currentQ];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (q.free) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>answers[q.id] = document.getElementById('freeText')?.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentQ++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentQ &gt;= questions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prepareDeck();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>goTo('draw');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function prepareDeck() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawn = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentChallenge = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const deck = document.getElementById('deck');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>deck.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 22 cartes (on en montre 20 visuellement + 2 spéciales)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; 22; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = 'card card-back';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.dataset.index = i;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.onclick = () =&gt; drawCard(i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>deck.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('drawTitle').textContent = role === 'neda' ? 'Tire une carte pour Julien' : 'Tire une carte pour Neda';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('drawHint').textContent = role === 'neda'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>? 'Julien recevra le défi sur son téléphone. Tu ne le verras pas.'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>: 'Neda recevra le défi. Tu ne le verras pas.';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateDrawCount();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawCard(index) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (drawn.includes(index)) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawn.push(index);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Les défis sortent dans l’ordre prévu (illusion de hasard)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const challenge = challenges[currentChallenge];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentChallenge++;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelector(`.card[data-index="${index}"]`).classList.add('drawn');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Affichage adapté au rôle</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showChallenge(challenge);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateDrawCount();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showChallenge(ch) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('chNum').textContent = `Défi ${ch.num}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('chTitle').textContent = ch.title;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Description adaptée avec les surnoms</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let desc = ch.desc</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/Neda/g, document.getElementById('nameElle').value || 'Neda')</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.replace(/Julien/g, document.getElementById('nameLui').value || 'Julien');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('chDesc').textContent = desc;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Image (placeholder – à remplacer)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const img = document.getElementById('chImg');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.src = `https://placehold.co/600x400/1a1220/ff4d8d?text=Défi+${ch.num}`;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>goTo('challenge');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function nextChallenge() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentChallenge &gt;= challenges.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert('Tous les défis ont été tirés. Fin de la partie 🔥');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>goTo('home');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>goTo('draw');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateDrawCount() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('drawCount').textContent = `${drawn.length} / 22`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===================== VAULT =====================</p>
+<p class="p1">function showSecretLogin() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>goTo('secret');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('secretLogin').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('secretPanel').style.display = 'none';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function checkVault() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pass = document.getElementById('vaultPass').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Mot de passe par défaut : velours</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (pass === 'velours' || pass === 'Julien2026') {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('secretLogin').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('secretPanel').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('rawAnswers').textContent = JSON.stringify(answers, null, 2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert('Mot de passe incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
