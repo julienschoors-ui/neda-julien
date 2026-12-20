@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Neda & Julien</title>
+<style>
+  :root {
+    --bg: #0f0a12;
+    --card: #1a1220;
+    --pink: #ff4d8d;
+    --pink-dark: #c2185b;
+    --gold: #ffd700;
+    --text: #f8e9f0;
+    --muted: #b89bb0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .screen { display: none; min-height: 100vh; padding: 20px 16px 40px; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ===== ACCUEIL ===== */
+  #home {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; background: radial-gradient(ellipse at top, #2a1528 0%, #0f0a12 70%);
+  }
+  .logo {
+    font-size: 2.8rem; font-weight: 800; letter-spacing: -1px;
+    background: linear-gradient(135deg, #ff4d8d, #ffd700);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .tagline { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+  .couple-img {
+    width: 100%; max-width: 340px; border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(255,77,141,0.25);
+    margin-bottom: 32px; border: 2px solid rgba(255,77,141,0.3);
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white; border: none; padding: 16px 48px; border-radius: 50px;
+    font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255,77,141,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-secondary {
+    background: transparent; border: 2px solid var(--pink);
+    color: var(--pink); margin-top: 12px;
+  }
+
+  /* ===== ROLE ===== */
+  .role-cards { display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+  .role-card {
+    background: var(--card); border-radius: 20px; padding: 24px 20px;
+    width: 150px; text-align: center; border: 2px solid transparent;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .role-card:hover, .role-card.selected { border-color: var(--pink); transform: translateY(-4px); }
+  .role-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+
+  /* ===== QUESTIONS ===== */
+  .question-box {
+    background: var(--card); border-radius: 20px; padding: 24px;
+    margin-bottom: 20px; border: 1px solid rgba(255,77,141,0.15);
+  }
+  .question-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; color: var(--pink); }
+  .option {
+    background: #251a2e; padding: 14px 16px; border-radius: 12px;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; border: 2px solid transparent;
+  }
+  .option.selected { border-color: var(--pink); background: #2e1f38; }
+  .option input { accent-color: var(--pink); }
+
+  /* ===== CARTES ===== */
+  .card-deck {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 12px; margin: 24px 0;
+  }
+  .card {
+    aspect-ratio: 2/3; background: linear-gradient(145deg, #2a1a30, #1a1020);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; border: 2px solid rgba(255,77,141,0.25);
+    cursor: pointer; transition: transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .card:active { transform: scale(0.94); }
+  .card.drawn { opacity: 0.35; pointer-events: none; }
+  .card-back::after {
+    content: "♥"; color: var(--pink); font-size: 2.2rem;
+  }
+
+  /* ===== DEFI ===== */
+  .challenge-card {
+    background: var(--card); border-radius: 24px; padding: 28px 22px;
+    border: 1px solid rgba(255,77,141,0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  }
+  .challenge-num {
+    display: inline-block; background: var(--pink); color: white;
+    font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 12px;
+  }
+  .challenge-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+  .challenge-desc { color: var(--muted); line-height: 1.55; font-size: 1.05rem; }
+  .challenge-img {
+    width: 100%; border-radius: 16px; margin: 18px 0;
+    max-height: 280px; object-fit: cover;
+  }
+
+  /* ===== SECRET ===== */
+  #secret-panel { display: none; }
+  .vault {
+    background: #120c18; border: 2px solid var(--gold);
+    border-radius: 16px; padding: 20px; margin-top: 20px;
+  }
+
+  /* ===== UTIL ===== */
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .progress { height: 4px; background: #2a1a30; border-radius: 4px; margin-bottom: 20px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width 0.4s; }
+  input[type="text"], input[type="password"] {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: #251a2e; color: white; font-size: 1rem; margin-bottom: 12px;
+  }
+  .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<!-- ========== ACCUEIL ========== -->
+<div id="home" class="screen active">
+  <div class="logo">Neda & Julien</div>
+  <div class="tagline">Le jeu de couple le plus intime</div>
+  
+  <!-- Remplace cette image par ta meilleure image du couple (hot mais safe) -->
+  <img src="https://picsum.photos/id/64/600/700" class="couple-img" alt="Neda & Julien"
+       onerror="this.src='https://placehold.co/600x700/1a1220/ff4d8d?text=Neda+%26+Julien'">
+  
+  <button class="btn" onclick="goTo('role')">START</button>
+  <button class="btn btn-secondary" onclick="showSecretLogin()" style="font-size:0.85rem;padding:10px 24px;">Zone privée</button>
+</div>
+
+<!-- ========== CHOIX DE RÔLE ========== -->
+<div id="role" class="screen">
+  <div class="header">
+    <h2>Qui es-tu ?</h2>
+  </div>
+  <div class="role-cards">
+    <div class="role-card" onclick="selectRole('neda')">
+      <img src="https://placehold.co/180x180/2a1528/ff4d8d?text=Neda" alt="Neda">
+      <div style="font-weight:700">Neda</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Elle tire les cartes</div>
+    </div>
+    <div class="role-card" onclick="selectRole('julien')">
+      <img src="https://placehold.co/180x180/1a2030/4d9fff?text=Julien" alt="Julien">
+      <div style="font-weight:700">Julien</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Il reçoit les défis</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SETUP NOMS ========== -->
+<div id="setup" class="screen">
+  <div class="header"><h2>Personnalisation</h2></div>
+  <div class="question-box">
+    <div class="question-title">Prénoms</div>
+    <input type="text" id="nameElle" value="Neda" placeholder="Elle">
+    <input type="text" id="nameLui" value="Julien" placeholder="Lui">
+  </div>
+  <div class="question-box">
+    <div class="question-title">Surnom de son sexe (pour elle)</div>
+    <input type="text" id="nickLui" placeholder="ex: mon roi, mon jouet...">
+  </div>
+  <div class="question-box">
+    <div class="question-title">Surnom de son sexe (pour lui)</div>
+    <input type="text" id="nickElle" placeholder="ex: ma chatte, mon trésor...">
+  </div>
+  <button class="btn" onclick="startQuestions()" style="width:100%">Continuer</button>
+</div>
+
+<!-- ========== QUESTIONS ========== -->
+<div id="questions" class="screen">
+  <div class="progress"><div class="progress-bar" id="qProgress" style="width:0%"></div></div>
+  <div id="questionContent"></div>
+  <button class="btn" id="nextQBtn" onclick="nextQuestion()" style="width:100%;margin-top:20px">Suivant</button>
+</div>
+
+<!-- ========== TIRAGE ========== -->
+<div id="draw" class="screen">
+  <div class="header">
+    <h2 id="drawTitle">Tire une carte</h2>
+    <span id="drawCount" style="color:var(--muted)"></span>
+  </div>
+  <p style="color:var(--muted);margin-bottom:16px" id="drawHint"></p>
+  <div class="card-deck" id="deck"></div>
+</div>
+
+<!-- ========== AFFICHAGE DÉFI ========== -->
+<div id="challenge" class="screen">
+  <div class="challenge-card">
+    <div class="challenge-num" id="chNum">Défi 1</div>
+    <div class="challenge-title" id="chTitle"></div>
+    <img id="chImg" class="challenge-img" src="" alt="" style="display:none">
+    <div class="challenge-desc" id="chDesc"></div>
+  </div>
+  <button class="btn" onclick="nextChallenge()" style="width:100%;margin-top:24px">Défi suivant</button>
+  <button class="btn btn-secondary" onclick="goTo('draw')" style="width:100%">Retour aux cartes</button>
+</div>
+
+<!-- ========== ZONE SECRÈTE ========== -->
+<div id="secret" class="screen">
+  <div class="header"><h2>Zone propriétaire</h2></div>
+  <div id="secretLogin">
+    <input type="password" id="vaultPass" placeholder="Mot de passe">
+    <button class="btn" onclick="checkVault()" style="width:100%">Entrer</button>
+  </div>
+  <div id="secretPanel" style="display:none">
+    <div class="vault">
+      <h3 style="color:var(--gold);margin-bottom:12px">Réponses brutes de Neda</h3>
+      <pre id="rawAnswers" style="white-space:pre-wrap;font-size:0.9rem;color:var(--muted)"></pre>
+    </div>
+    <button class="btn btn-secondary" onclick="goTo('home')" style="width:100%;margin-top:20px">Retour</button>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const questions = [
+  {
+    id: "pref_touch",
+    title: "Ce que tu aimes qu’on te touche",
+    multi: true,
+    options: ["Seins", "Sexe", "Entre-fesses", "Cuisses", "Ventre", "Fesses"]
+  },
+  {
+    id: "pref_kiss",
+    title: "Ce que tu aimes qu’on t’embrasse / lèche",
+    multi: true,
+    options: ["Seins", "Sexe", "Entre-fesses", "Cou / nuque", "Ventre", "Cuisses intérieures"]
+  },
+  {
+    id: "pref_penetrate",
+    title: "Ce que tu aimes pour la pénétration",
+    multi: true,
+    options: ["Sexe", "Entre-fesses", "Seins (entre les seins)", "Bouche", "Main", "Pieds"]
+  },
+  {
+    id: "pref_do",
+    title: "Ce que tu aimes faire à l’autre",
+    multi: true,
+    options: ["Toucher les seins", "Toucher le sexe", "Toucher entre-fesses", "Lécher / embrasser les seins", "Lécher / embrasser le sexe", "Lécher / embrasser entre-fesses"]
+  },
+  {
+    id: "openness",
+    title: "Tu aimes que ce soit…",
+    multi: false,
+    options: [
+      "Banal et classique",
+      "Original mais classique",
+      "Osé tout en restant dans le déjà fait",
+      "Ouvert à tout"
+    ]
+  },
+  {
+    id: "toys",
+    title: "Aimerais-tu tester des jouets osés ?",
+    multi: false,
+    options: ["Oui, avec plaisir", "Peut-être, selon le moment", "Non merci"]
+  },
+  {
+    id: "free_neda",
+    title: "Neda : décris un défi que tu aimerais vraiment faire (sois précise)",
+    free: true
+  },
+  {
+    id: "free_julien",
+    title: "Julien : décris un défi que tu aimerais vraiment faire",
+    free: true
+  }
+];
+
+const challenges = [
+  { num: 1, title: "Premier shot", desc: "Chacun boit un shot. L’alcool commence à circuler… la soirée est lancée." },
+  { num: 2, title: "Douche à deux", desc: "Sous la douche. Vous vous savonnez mutuellement. Neda choisit les vêtements (sous-vêtements + une pièce par-dessus). Sois originale." },
+  { num: 3, title: "Shot de recharge", desc: "Encore un shot chacun. La chaleur monte." },
+  { num: 4, title: "Orteils de miel", desc: "Neda trempe ses orteils dans du miel (ou sirop). Julien les lèche longuement." },
+  { num: 5, title: "Photo soft à genoux", desc: "Neda se met à genoux de dos, en sous-vêtements. Julien prend une photo." },
+  { num: 6, title: "Main dans le caleçon", desc: "Neda glisse sa main dans le caleçon de Julien et serre ses testicules de plus en plus fort, jusqu’à la limite de la douleur." },
+  { num: 7, title: "Nombril & paille", desc: "Julien verse de l’alcool dans le nombril de Neda et boit (éventuellement avec une paille)." },
+  { num: 8, title: "Équilibre & strip", desc: "Neda se met en équilibre sur un pied, boit un shot, puis retire un vêtement sensuellement." },
+  { num: 9, title: "Photo de Julien", desc: "Neda retire les vêtements de Julien et lui ordonne la pose qu’elle veut pour une photo (habillé ou non)." },
+  { num: 10, title: "À quatre pattes", desc: "Neda se place à quatre pattes, bien cambrée, fesses en l’air, en sous-vêtements. Elle regarde Julien pendant qu’il prend la photo. Elle peut écarter sa culotte pour une seconde photo si elle le souhaite." },
+  { num: 11, title: "Julien soumis", desc: "Julien se met à quatre pattes. Neda lui bande les yeux et fait ce qu’elle veut de lui pendant 3 minutes." },
+  { num: 12, title: "Twerk sur le visage", desc: "Neda enjambe Julien, fesses face à son visage, et twerke pendant 30 secondes." },
+  { num: 13, title: "Glaçon sur les tétons", desc: "Julien boit un shot, prend un glaçon dans sa bouche et lèche les tétons de Neda pendant 1 minute." },
+  { num: 14, title: "Glaçon & succion", desc: "Neda boit un shot, met des glaçons dans sa bouche et suce le sexe de Julien pendant qu’il boit un long drink." },
+  { num: 15, title: "Doigt guidé", desc: "Neda choisit un doigt de Julien, le suce, l’amène où elle veut et guide le rythme, puis revient le ré-humidifier dans sa bouche." },
+  { num: 16, title: "Elle s’assoit", desc: "Neda s’assoit et boit un long drink. Elle guide la langue de Julien en lui amenant ce qu’elle désire." },
+  { num: 17, title: "Jusqu’à mouiller", desc: "Neda se caresse jusqu’à être bien humide pendant que Julien est derrière elle et lui caresse les seins. Il ne la lèche que lorsqu’elle donne le signal. Elle lui fait goûter son désir." },
+  { num: 18, title: "Shot de mi-chemin", desc: "Un shot chacun." },
+  { num: 19, title: "Défi libre de Neda", desc: "Neda propose le défi qu’elle a écrit plus tôt (ou un nouveau)." },
+  { num: 20, title: "Défi libre de Julien", desc: "Julien propose le défi qu’il a écrit plus tôt (ou un nouveau)." },
+  { num: 21, title: "Dernier shot", desc: "Un shot chacun. Dernière ligne droite." },
+  { num: 22, title: "Le final", desc: "Julien pénètre Neda. Avant de jouir, il lui donne le signal pour qu’elle récolte son désir en bouche." }
+];
+
+// ===================== STATE =====================
+let role = null;
+let currentQ = 0;
+let answers = {};
+let currentChallenge = 0;
+let drawn = [];
+
+// ===================== NAV =====================
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function selectRole(r) {
+  role = r;
+  goTo('setup');
+}
+
+function startQuestions() {
+  currentQ = 0;
+  renderQuestion();
+  goTo('questions');
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const prog = ((currentQ) / questions.length) * 100;
+  document.getElementById('qProgress').style.width = prog + '%';
+  
+  let html = `<div class="question-box"><div class="question-title">${q.title}</div>`;
+  
+  if (q.free) {
+    html += `<textarea id="freeText" rows="4" style="width:100%;padding:12px;border-radius:12px;background:#251a2e;color:white;border:none;font-size:1rem" placeholder="Écris ici..."></textarea>`;
+  } else {
+    q.options.forEach((opt, i) => {
+      html += `<div class="option" onclick="toggleOpt(this, '${q.id}', '${opt}', ${q.multi})">
+        <input type="${q.multi ? 'checkbox' : 'radio'}" name="${q.id}">
+        <span>${opt}</span>
+      </div>`;
+    });
+  }
+  html += `</div>`;
+  document.getElementById('questionContent').innerHTML = html;
+  
+  // Image illustration selon le rôle et la question
+  // (placeholder – remplace par tes vraies images)
+}
+
+function toggleOpt(el, qid, value, multi) {
+  if (!multi) {
+    document.querySelectorAll(`[name="${qid}"]`).forEach(i => i.closest('.option').classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+    answers[qid] = value;
+  } else {
+    el.classList.toggle('selected');
+    const checked = el.classList.contains('selected');
+    el.querySelector('input').checked = checked;
+    if (!answers[qid]) answers[qid] = [];
+    if (checked) answers[qid].push(value);
+    else answers[qid] = answers[qid].filter(v => v !== value);
+  }
+}
+
+function nextQuestion() {
+  const q = questions[currentQ];
+  if (q.free) {
+    answers[q.id] = document.getElementById('freeText')?.value || '';
+  }
+  currentQ++;
+  if (currentQ >= questions.length) {
+    prepareDeck();
+    goTo('draw');
+  } else {
+    renderQuestion();
+  }
+}
+
+function prepareDeck() {
+  drawn = [];
+  currentChallenge = 0;
+  const deck = document.getElementById('deck');
+  deck.innerHTML = '';
+  
+  // 22 cartes (on en montre 20 visuellement + 2 spéciales)
+  for (let i = 0; i < 22; i++) {
+    const card = document.createElement('div');
+    card.className = 'card card-back';
+    card.dataset.index = i;
+    card.onclick = () => drawCard(i);
+    deck.appendChild(card);
+  }
+  
+  document.getElementById('drawTitle').textContent = role === 'neda' ? 'Tire une carte pour Julien' : 'Tire une carte pour Neda';
+  document.getElementById('drawHint').textContent = role === 'neda' 
+    ? 'Julien recevra le défi sur son téléphone. Tu ne le verras pas.' 
+    : 'Neda recevra le défi. Tu ne le verras pas.';
+  updateDrawCount();
+}
+
+function drawCard(index) {
+  if (drawn.includes(index)) return;
+  drawn.push(index);
+  
+  // Les défis sortent dans l’ordre prévu (illusion de hasard)
+  const challenge = challenges[currentChallenge];
+  currentChallenge++;
+  
+  document.querySelector(`.card[data-index="${index}"]`).classList.add('drawn');
+  
+  // Affichage adapté au rôle
+  showChallenge(challenge);
+  updateDrawCount();
+}
+
+function showChallenge(ch) {
+  document.getElementById('chNum').textContent = `Défi ${ch.num}`;
+  document.getElementById('chTitle').textContent = ch.title;
+  
+  // Description adaptée avec les surnoms
+  let desc = ch.desc
+    .replace(/Neda/g, document.getElementById('nameElle').value || 'Neda')
+    .replace(/Julien/g, document.getElementById('nameLui').value || 'Julien');
+  
+  document.getElementById('chDesc').textContent = desc;
+  
+  // Image (placeholder – à remplacer)
+  const img = document.getElementById('chImg');
+  img.style.display = 'block';
+  img.src = `https://placehold.co/600x400/1a1220/ff4d8d?text=Défi+${ch.num}`;
+  
+  goTo('challenge');
+}
+
+function nextChallenge() {
+  if (currentChallenge >= challenges.length) {
+    alert('Tous les défis ont été tirés. Fin de la partie 🔥');
+    goTo('home');
+    return;
+  }
+  goTo('draw');
+}
+
+function updateDrawCount() {
+  document.getElementById('drawCount').textContent = `${drawn.length} / 22`;
+}
+
+// ===================== VAULT =====================
+function showSecretLogin() {
+  goTo('secret');
+  document.getElementById('secretLogin').style.display = 'block';
+  document.getElementById('secretPanel').style.display = 'none';
+}
+
+function checkVault() {
+  const pass = document.getElementById('vaultPass').value;
+  // Mot de passe par défaut : velours
+  if (pass === 'velours' || pass === 'Julien2026') {
+    document.getElementById('secretLogin').style.display = 'none';
+    document.getElementById('secretPanel').style.display = 'block';
+    document.getElementById('rawAnswers').textContent = JSON.stringify(answers, null, 2);
+  } else {
+    alert('Mot de passe incorrect');
+  }
+}
+</script>
+</body>
+</html>
